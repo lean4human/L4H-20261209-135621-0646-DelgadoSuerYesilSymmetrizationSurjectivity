@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty gap set would represent the whole of ℕ₀ and is excluded by properness on printed p. 3. The singleton gap set {1} is admitted.",
+      "clause": "proper-numerical-set",
+      "conclusion": "Complementing the complete gap set recovers U at every natural number, including all members larger than its Frobenius number.",
+      "definitions": "The complement of gaps gives membership in a cofinite subset of the nonnegative integers. The maximum of gaps gives F(U), and gaps.card gives g(U).",
+      "dependencies": "Finset supplies finite gaps, cardinality, and a maximum with a nonemptiness proof. Set ℕ records all members by complement.",
+      "hypotheses": "The proof fields establish properness through nonemptiness and guarantee membership of zero by excluding zero from gaps.",
+      "nonvacuity": "The finite set {1} satisfies both proof fields and represents the proper numerical set consisting of zero and all integers at least two.",
+      "quantifiers": "Each occurrence of NumericalSet permits every finite nonempty set of positive natural gaps, for both the source and the target.",
+      "scope_and_credit": "The authors define numerical sets and semigroups in §1 and fix the proper-set convention, gaps, genus and Frobenius number in §2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is an element of U and is excluded from the addition test. For f = F(U), each tested sum exceeds the largest gap.",
+      "clause": "pseudo-frobenius",
+      "conclusion": "The conjunction identifies precisely the original pseudo-Frobenius gaps, and its filter on gaps is the finite set PF(U).",
+      "definitions": "PseudoFrobenius U f combines original gap membership of f with membership of f + s after adding each positive member s.",
+      "dependencies": "This predicate uses the original complete gap set and the members complement. Addition and positivity are operations on ℕ.",
+      "hypotheses": "The test applies to a gap f, and the implications in the universal clause restrict s to positive elements of U.",
+      "nonvacuity": "A proper numerical set has positive members by cofiniteness and a largest gap by properness. Its largest gap passes the pseudo-Frobenius test.",
+      "quantifiers": "Every natural f may be tested, and the sum condition runs over all positive s that belong to the same U.",
+      "scope_and_credit": "The defining condition appears in §2, printed p. 3, and the type is its cardinality on pp. 3–4. The source for every row decision is the original set.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The source may have type one. For gaps {1}, genus, type and Frobenius number all equal one, and closure under addition holds.",
+      "clause": "almost-symmetric-source",
+      "conclusion": "The two conjuncts give exactly the source class used by the symmetrization in Theorem 4.2 and in the unrestricted image question.",
+      "definitions": "Semigroup supplies additive closure, and AlmostSymmetric conjoins it with twice the genus equalling the Frobenius number plus the type.",
+      "dependencies": "The genus and type are Finset.card of all gaps and of the pseudo-Frobenius filter on the same gaps. The equality uses the maximum gap.",
+      "hypotheses": "Both additive closure and the equality are required of each source witness. The carrier supplies cofiniteness, zero membership and properness.",
+      "nonvacuity": "The proper semigroup with unique gap 1 satisfies the equality 2 × 1 = 1 + 1, so the source class has a concrete member.",
+      "quantifiers": "Any proper source may qualify. Additive closure tests every pair of natural numbers that belong to the source.",
+      "scope_and_credit": "Section 1 defines numerical semigroups by additive closure and §2, printed p. 4, defines almost symmetry by the genus–Frobenius–type equality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The bound prevents truncation in natural subtraction and includes the pair 0 and F(T). If F(T) is even, the midpoint fails the biconditional.",
+      "clause": "symmetric-target",
+      "conclusion": "For each complementary pair the biconditional requires opposite membership values, giving the paper’s symmetric numerical sets.",
+      "definitions": "Membership of a is equivalent to absence of its complementary label F(T) − a, which encodes membership of exactly one of the two labels.",
+      "dependencies": "Symmetric uses the target’s membership complement and its own largest gap. No source quantity enters its formula.",
+      "hypotheses": "The target is a proper NumericalSet with this symmetry predicate. Additive closure is a condition on the source witness only.",
+      "nonvacuity": "The proper numerical set with gaps {2, 3} is symmetric because the pairs {0, 3} and {1, 2} each have exactly one member.",
+      "quantifiers": "Every natural a at most F(T) is tested. This is the entire integer interval from zero through F(T), inclusive.",
+      "scope_and_credit": "The symmetry definition is from §2, printed p. 4. The codomain in §5 consists of symmetric numerical sets and permits failure of additive closure.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "F(U) always survives. If PF(U) consists of F(U) alone, the original diagram supplies every retained row and the deletion set is empty.",
+      "clause": "original-retained-rows",
+      "conclusion": "A row is deleted exactly when its original label is a pseudo-Frobenius number smaller than F(U), as in Theorem 4.2.",
+      "definitions": "The filter retains the maximum gap and each gap outside PF(U). Its complement within gaps is exactly PF(U) with F(U) removed.",
+      "dependencies": "The original gap labels and the paper’s row–gap correspondence determine the filter. The pseudo-Frobenius test uses only the original U.",
+      "hypotheses": "The row rule is applied to a proper almost symmetric numerical semigroup in the target. The filter reads the source’s original values throughout.",
+      "nonvacuity": "The largest gap is an actual original row and survives, so the retained set is always nonempty on the proper carrier.",
+      "quantifiers": "The filter tests each original gap label r, which corresponds to one original row of the Young diagram.",
+      "scope_and_credit": "The gap labels are described on printed pp. 4 and 6. Theorem 4.2 on p. 7 specifies the pseudo-Frobenius rows to delete.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The shift is zero when no deleted gap precedes r. Since zero belongs to U, the deleted labels below r lie in {1, …, r−1}, so the result is positive.",
+      "clause": "relabel-retained-rows",
+      "conclusion": "The relabeling accounts for one downward shift per earlier deleted row, which is the iterated single-row deletion rule of §4.",
+      "definitions": "With retainedRows as input, U.gaps ∖ rows is the deleted label set D. The image collects the new labels of the surviving rows.",
+      "dependencies": "The finite difference, strict inequality filter, cardinality and image implement the inverse boundary labeling associated with §4, printed p. 6.",
+      "hypotheses": "The application to phi passes a subset of the complete source gaps given by retainedRows. Each deleted row belongs to the same original diagram.",
+      "nonvacuity": "The surviving Frobenius row supplies a positive shifted label. Between two retained labels, fewer rows are removed than the difference of those labels, so their new labels are distinct.",
+      "quantifiers": "For each retained original label r, the subtraction counts all deleted original labels q strictly below r.",
+      "scope_and_credit": "The authors give the one-row shift and its iteration on p. 6 and apply it to the selected rows in Theorem 4.2 on p. 7.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero remains a member because shifted labels are positive, and all naturals beyond the finite shifted gap set belong to the output.",
+      "clause": "output-members",
+      "conclusion": "Phi returns the whole numerical set, allowing the final equality to compare all of its elements with the target members.",
+      "definitions": "Phi is the complement of the shifted retained gaps, which is the numerical set recovered from the new Young diagram.",
+      "dependencies": "The function composes retainedRows with deleteRows and takes the complement in ℕ. Theorem 4.2 describes output symmetry in the paper.",
+      "hypotheses": "The source witness satisfies AlmostSymmetric and lies in the proper carrier. Phi uses the specific selection defined by retainedRows.",
+      "nonvacuity": "The relabeled Frobenius row produces a gap and the complement has a cofinite tail, so the output is a proper numerical set.",
+      "quantifiers": "Output membership is defined for every natural number by its presence or absence in the relabeled gap set.",
+      "scope_and_credit": "Theorem 4.2 proves output symmetry in the paper, and §5 names the resulting map Φ. The frozen proposition asks for all target sets to have a preimage.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There is no bound on either Frobenius number or an equality imposed between them. Both domains use properness and include the case of one gap.",
+      "clause": "surjectivity",
+      "conclusion": "The proposition is the positive surjectivity event Φ(S) = T for every eligible T. A disproof establishes the negation of this whole event.",
+      "definitions": "T and S use the same proper numerical-set carrier. Symmetric and AlmostSymmetric distinguish their roles, and the equality compares complete subsets of ℕ.",
+      "dependencies": "The goal depends on the carrier, both symmetry predicates and the definition of phi. It does not assume a property restricting the image or an answer to surjectivity.",
+      "hypotheses": "Symmetry is the sole extra condition on T. The witness S must be closed under addition and satisfy the genus–Frobenius–type equality.",
+      "nonvacuity": "The domain of symmetric targets includes the gap set {2, 3}, and the source class includes the semigroup with gap set {1}. The existential imposes equality with each chosen target.",
+      "quantifiers": "The universal quantifier covers every proper symmetric target T, and the existential quantifier permits a source S depending on T.",
+      "scope_and_credit": "Delgado, Süer and Yeşil pose surjectivity in the final paragraph of §5 on p. 9. TrureTuring’s fixed result supplies the subsequent refutation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8a56687d39b9ea053539bc1be507fa636c855970be8d6e74ad6a14951255c623",
+  "repository": "lean4human/L4H-20261209-135621-0646-DelgadoSuerYesilSymmetrizationSurjectivity",
+  "reviewer_operation": "site-review-m-DfRh6ojwcIyv1finQum7LTzNvV64Be7tAEkP4sBSk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The statements on pp. 1 and 3–4 provide the proper carrier, membership, genus, Frobenius number, pseudo-Frobenius test and both symmetry conditions. Section 4 on pp. 6–7 gives the original row selection and label shifts, and the §5 paragraph on p. 9 supplies the full universal-target and existential-source question. The clauses bind each of these to the frozen README and Target without adding a bound, closure of the target, or an image condition. The full image description and the fixed-F count have their own source locations and are independent of this proposition.",
+  "source_digest": "ed7f2ec67208bc7ade7d1fde65d0b1ead243fcf863427ac84922077068ac8bc5",
+  "target_id": "proposition"
+}
