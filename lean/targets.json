@@ -9,5 +9,35 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-135621-0646-DelgadoSuerYesilSymmetrizationSurjectivity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $\\Phi$ be the symmetrization of Theorem 4.2. For a proper almost symmetric numerical semigroup $S$, delete from its Young diagram the rows whose original labels are in $\\operatorname{PF}(S)\\setminus\\{F(S)\\}$, then let $\\Phi(S)$ be the numerical set corresponding to the resulting diagram.\n\nDoes every proper symmetric numerical set $T$ have a proper almost symmetric numerical semigroup $S$ with $\\Phi(S)=T$?",
+          "title": "Surjectivity of the Delgado–Süer–Yeşil symmetrization of almost symmetric numerical semigroups",
+          "value": "The question tests how the arithmetic restrictions on the source constrain which symmetric Young diagrams can occur after row deletion."
+        },
+        "zh": {
+          "statement": "令 $\\Phi$ 为定理 4.2 的对称化。给定真几乎对称数值半群 $S$，从它的杨图中删除原始标号属于 $\\operatorname{PF}(S)\\setminus\\{F(S)\\}$ 的各行，令 $\\Phi(S)$ 为所得杨图对应的数值集合。\n\n是否每个真对称数值集合 $T$ 都存在一个真几乎对称数值半群 $S$，使得 $\\Phi(S)=T$？",
+          "title": "几乎对称数值半群的 Delgado–Süer–Yeşil 对称化是否满射",
+          "value": "这个问题考察源半群的算术条件如何限制删行后能得到的对称杨图。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Manuel Delgado",
+          "Meral Süer",
+          "Mehmet Yeşil"
+        ],
+        "locator": "arXiv:2611.14268v1, §5, “Experimental Results”, final paragraph on printed p. 9, beginning “Taken together”. The construction is Theorem 4.2, printed p. 7.",
+        "path": "README.md",
+        "prior_credit": "Delgado, Süer and Yeşil prove that the construction yields symmetric numerical sets in Theorem 4.2 and ask about surjectivity in §5. TrureTuring contributors refute surjectivity by showing that every output omits 1. The symmetric numerical set with gap set {2, 3} contains 1.",
+        "revision": "3072b75f46d03cbe13395cba110479076c3209cd",
+        "sha256": "ed7f2ec67208bc7ade7d1fde65d0b1ead243fcf863427ac84922077068ac8bc5"
+      },
+      "state": "preparing",
+      "target_digest": "4dc2a13a6c6413a265eb2b498b53ea679291124d0ba29d06ea91a0c3bfe32fc4"
+    }
+  }
 }
