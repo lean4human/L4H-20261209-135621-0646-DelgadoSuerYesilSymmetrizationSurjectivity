@@ -1,0 +1,119 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A proper numerical set $U$ is a cofinite subset of $\\mathbb N_0$ containing $0$ with a nonempty gap set $G(U)=\\mathbb N_0\\setminus U$. Write $F(U)=\\max G(U)$ and $g(U)=|G(U)|$.",
+      "id": "proper-numerical-set",
+      "lean_fragment": "structure DelgadoSuerYesilSymmetrization.NumericalSet where\n  gaps : Finset ℕ\n  proper : gaps.Nonempty\n  zero_not_gap : 0 ∉ gaps\n\nopen DelgadoSuerYesilSymmetrization\n\ndef DelgadoSuerYesilSymmetrization.members (U : NumericalSet) : Set ℕ :=\n  {n | n ∉ U.gaps}\n\nnoncomputable def DelgadoSuerYesilSymmetrization.frobenius (U : NumericalSet) : ℕ :=\n  U.gaps.max' U.proper",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A gap $f$ is in $\\operatorname{PF}(U)$ if $f+s\\in U$ for every positive $s\\in U$.",
+      "id": "pseudo-frobenius",
+      "lean_fragment": "def DelgadoSuerYesilSymmetrization.PseudoFrobenius (U : NumericalSet) (f : ℕ) : Prop :=\n  f ∈ U.gaps ∧ ∀ s : ℕ, 0 < s → s ∈ members U → f + s ∈ members U",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The source $S$ is closed under addition and satisfies $2g(S)=F(S)+|\\operatorname{PF}(S)|$.",
+      "id": "almost-symmetric-source",
+      "lean_fragment": "def DelgadoSuerYesilSymmetrization.Semigroup (U : NumericalSet) : Prop :=\n  ∀ a b : ℕ, a ∈ members U → b ∈ members U → a + b ∈ members U\n\ndef DelgadoSuerYesilSymmetrization.PseudoFrobenius (U : NumericalSet) (f : ℕ) : Prop :=\n  f ∈ U.gaps ∧ ∀ s : ℕ, 0 < s → s ∈ members U → f + s ∈ members U\n\ndef DelgadoSuerYesilSymmetrization.AlmostSymmetric (U : NumericalSet) : Prop := by\n  classical\n  exact Semigroup U ∧ 2 * U.gaps.card = frobenius U +\n    (U.gaps.filter (PseudoFrobenius U)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For the target $T$, exactly one of $a$ and $F(T)-a$ belongs to $T$ for each integer $0\\le a\\le F(T)$. The target class includes sets that fail additive closure.",
+      "id": "symmetric-target",
+      "lean_fragment": "def DelgadoSuerYesilSymmetrization.Symmetric (U : NumericalSet) : Prop :=\n  ∀ a : ℕ, a ≤ frobenius U → (a ∈ members U ↔ frobenius U - a ∉ members U)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a proper almost symmetric numerical semigroup $S$, delete from its Young diagram the rows whose original labels are in $\\operatorname{PF}(S)\\setminus\\{F(S)\\}$",
+      "id": "original-retained-rows",
+      "lean_fragment": "noncomputable def DelgadoSuerYesilSymmetrization.retainedRows (U : NumericalSet) : Finset ℕ := by\n  classical\n  exact U.gaps.filter (fun r => r = frobenius U ∨ ¬ PseudoFrobenius U r)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $D=\\operatorname{PF}(S)\\setminus\\{F(S)\\}$, a retained row with original gap label $r\\in G(S)\\setminus D$ has new gap label $r-|\\{d\\in D:d<r\\}|$.",
+      "id": "relabel-retained-rows",
+      "lean_fragment": "noncomputable def DelgadoSuerYesilSymmetrization.deleteRows (U : NumericalSet) (rows : Finset ℕ) : Finset ℕ :=\n  rows.image (fun r => r - ((U.gaps \\ rows).filter (fun q => q < r)).card)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "These new labels form the complete gap set of $\\Phi(S)$.",
+      "id": "output-members",
+      "lean_fragment": "noncomputable def DelgadoSuerYesilSymmetrization.phi (U : NumericalSet) : Set ℕ :=\n  {n | n ∉ deleteRows U (retainedRows U)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does every proper symmetric numerical set $T$ have a proper almost symmetric numerical semigroup $S$ with $\\Phi(S)=T$?",
+      "id": "surjectivity",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ T : NumericalSet, Symmetric T →\n    ∃ S : NumericalSet, AlmostSymmetric S ∧ phi S = members T",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3072b75f46d03cbe13395cba110479076c3209cd",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the complete preimage requirement for all proper symmetric numerical sets by encoding exact original-row deletion on finite gap sets. The cited TrureTuring declaration supplies a full disproof.",
+      "credit": "Manuel Delgado, Meral Süer and Mehmet Yeşil introduce the map and prove output symmetry in Theorem 4.2, then ask whether it is onto in §5. The later refutation is due to TrureTuring contributors.",
+      "motivation": "The symmetrization in Theorem 4.2 sends proper almost symmetric numerical semigroups to symmetric numerical sets. Asking about surjectivity tests how the source’s additive closure constrains that image.",
+      "statement": "Let $\\Phi$ be the symmetrization of Theorem 4.2. For a proper almost symmetric numerical semigroup $S$, delete from its Young diagram the rows whose original labels are in $\\operatorname{PF}(S)\\setminus\\{F(S)\\}$, then let $\\Phi(S)$ be the numerical set corresponding to the resulting diagram.\n\nDoes every proper symmetric numerical set $T$ have a proper almost symmetric numerical semigroup $S$ with $\\Phi(S)=T$?",
+      "title": "Surjectivity of the Delgado–Süer–Yeşil symmetrization of almost symmetric numerical semigroups"
+    },
+    "zh": {
+      "contribution": "冻结目标用有限缺口集刻画原始行的删除与剩余标号的平移，要求每个真对称数值集合都有原像。固定的 TrureTuring 声明给出这一命题的完整否证。",
+      "credit": "Manuel Delgado、Meral Süer 和 Mehmet Yeşil 在定理 4.2 构造对称化并证明输出对称，在第 5 节提出满射问题。后续否证归 TrureTuring 贡献者。",
+      "motivation": "定理 4.2 的对称化将真几乎对称数值半群送到真对称数值集合。满射问题考察源集合的加法封闭性如何限制这个像。",
+      "statement": "令 $\\Phi$ 为定理 4.2 的对称化。给定真几乎对称数值半群 $S$，从它的杨图中删除原始标号属于 $\\operatorname{PF}(S)\\setminus\\{F(S)\\}$ 的各行，令 $\\Phi(S)$ 为所得杨图对应的数值集合。\n\n是否每个真对称数值集合 $T$ 都存在一个真几乎对称数值半群 $S$，使得 $\\Phi(S)=T$？",
+      "title": "几乎对称数值半群的 Delgado–Süer–Yeşil 对称化是否满射"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-135621-0646-DelgadoSuerYesilSymmetrizationSurjectivity",
+  "review_scope": {
+    "boundary_cases": "The proper carrier excludes ℕ₀. Symmetry includes both 0 and F(T), and the row for F(S) stays in the diagram, including when S has type one.",
+    "correspondence": {
+      "conclusion": "Every proper symmetric numerical set has a proper almost symmetric numerical semigroup source whose shifted-gap complement equals the target as a subset of ℕ.",
+      "correspondence": "Each original gap labels a row. Passing to the shifted labels of the retained rows and taking their complement implements the exact Young diagram operation used to define Φ.",
+      "definitions": "Section 1 and §2 give the proper numerical-set carrier, gap invariants and symmetry predicates. Section 4, pp. 6–7, gives original-row deletion and relabeling, with the selected rows specified by Theorem 4.2.",
+      "hypotheses": "Both source and target are proper. The target satisfies complementary-pair symmetry, and the source satisfies additive closure and the equality between twice its genus and the sum of its Frobenius number and type.",
+      "reviewer": "site-review-m-DfRh6ojwcIyv1finQum7LTzNvV64Be7tAEkP4sBSk",
+      "scope": "The question ranges over all proper symmetric numerical sets, with no bound on source or target invariants. Full image characterization and the count for a fixed source Frobenius number are separate questions.",
+      "source_statement": "arXiv:2611.14268v1, §5, printed p. 9, final paragraph beginning “Taken together”, asks whether every symmetric numerical set is the symmetrization of some almost symmetric numerical semigroup."
+    },
+    "dependencies": "The target uses Mathlib finite sets, natural-number arithmetic and sets. The paper’s Theorem 4.2 specifies the map. The independent disproof citation has no role as a target premise.",
+    "domains": "Both carriers encode cofinite subsets of the nonnegative integers containing zero and having at least one gap. The target class permits sets without additive closure.",
+    "nonvacuity": "The proper semigroup with gap set {1} is almost symmetric. The proper numerical set with gap set {2, 3} is symmetric and contains 1.",
+    "preparer": "site-publication-3072b75f46d03cbe13395cba110479076c3209cd",
+    "reviewer": "site-review-m-DfRh6ojwcIyv1finQum7LTzNvV64Be7tAEkP4sBSk",
+    "source_sha256": "ed7f2ec67208bc7ade7d1fde65d0b1ead243fcf863427ac84922077068ac8bc5",
+    "target_digest": "4dc2a13a6c6413a265eb2b498b53ea679291124d0ba29d06ea91a0c3bfe32fc4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Manuel Delgado",
+      "Meral Süer",
+      "Mehmet Yeşil"
+    ],
+    "locator": "arXiv:2611.14268v1, §5, “Experimental Results”, final paragraph on printed p. 9, beginning “Taken together”. The construction is Theorem 4.2, printed p. 7.",
+    "path": "README.md",
+    "prior_credit": "Delgado, Süer and Yeşil prove that the construction yields symmetric numerical sets in Theorem 4.2 and ask about surjectivity in §5. TrureTuring contributors refute surjectivity by showing that every output omits 1. The symmetric numerical set with gap set {2, 3} contains 1.",
+    "revision": "3072b75f46d03cbe13395cba110479076c3209cd",
+    "sha256": "ed7f2ec67208bc7ade7d1fde65d0b1ead243fcf863427ac84922077068ac8bc5"
+  },
+  "source_digest": "ed7f2ec67208bc7ade7d1fde65d0b1ead243fcf863427ac84922077068ac8bc5",
+  "sources": {
+    "README.md": {
+      "sha256": "ed7f2ec67208bc7ade7d1fde65d0b1ead243fcf863427ac84922077068ac8bc5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Finset.Max\nimport Mathlib.Data.Finset.Card\nimport Mathlib.Data.Finset.Range\nimport Mathlib.Data.Set.Defs\n\n/-- A proper numerical set encoded by its complete, nonempty set of positive gaps. -/\nstructure DelgadoSuerYesilSymmetrization.NumericalSet where\n  gaps : Finset ℕ\n  proper : gaps.Nonempty\n  zero_not_gap : 0 ∉ gaps\n\nopen DelgadoSuerYesilSymmetrization\n\ndef DelgadoSuerYesilSymmetrization.members (U : NumericalSet) : Set ℕ :=\n  {n | n ∉ U.gaps}\n\nnoncomputable def DelgadoSuerYesilSymmetrization.frobenius (U : NumericalSet) : ℕ :=\n  U.gaps.max' U.proper\n\ndef DelgadoSuerYesilSymmetrization.Semigroup (U : NumericalSet) : Prop :=\n  ∀ a b : ℕ, a ∈ members U → b ∈ members U → a + b ∈ members U\n\ndef DelgadoSuerYesilSymmetrization.PseudoFrobenius (U : NumericalSet) (f : ℕ) : Prop :=\n  f ∈ U.gaps ∧ ∀ s : ℕ, 0 < s → s ∈ members U → f + s ∈ members U\n\ndef DelgadoSuerYesilSymmetrization.AlmostSymmetric (U : NumericalSet) : Prop := by\n  classical\n  exact Semigroup U ∧ 2 * U.gaps.card = frobenius U +\n    (U.gaps.filter (PseudoFrobenius U)).card\n\ndef DelgadoSuerYesilSymmetrization.Symmetric (U : NumericalSet) : Prop :=\n  ∀ a : ℕ, a ≤ frobenius U → (a ∈ members U ↔ frobenius U - a ∉ members U)\n\n/-- Keep the Frobenius row and the original rows that are not pseudo-Frobenius. -/\nnoncomputable def DelgadoSuerYesilSymmetrization.retainedRows (U : NumericalSet) : Finset ℕ := by\n  classical\n  exact U.gaps.filter (fun r => r = frobenius U ∨ ¬ PseudoFrobenius U r)\n\n/-- Each retained row label shifts by the number of deleted rows below it. -/\nnoncomputable def DelgadoSuerYesilSymmetrization.deleteRows (U : NumericalSet) (rows : Finset ℕ) : Finset ℕ :=\n  rows.image (fun r => r - ((U.gaps \\ rows).filter (fun q => q < r)).card)\n\nnoncomputable def DelgadoSuerYesilSymmetrization.phi (U : NumericalSet) : Set ℕ :=\n  {n | n ∉ deleteRows U (retainedRows U)}\n\n/-- Delgado, Süer and Yeşil, §5, final paragraph. -/\ndef wishpool_target_prop : Prop :=\n  ∀ T : NumericalSet, Symmetric T →\n    ∃ S : NumericalSet, AlmostSymmetric S ∧ phi S = members T\n",
+    "state": "preparing",
+    "target_digest": "4dc2a13a6c6413a265eb2b498b53ea679291124d0ba29d06ea91a0c3bfe32fc4"
+  },
+  "target_id": "proposition"
+}

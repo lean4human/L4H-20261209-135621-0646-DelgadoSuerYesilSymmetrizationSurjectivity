@@ -24,6 +24,30 @@
           "value": "这个问题考察源半群的算术条件如何限制删行后能得到的对称杨图。"
         }
       },
+      "review": {
+        "boundary_cases": "The proper carrier excludes ℕ₀. Symmetry includes both 0 and F(T), and the row for F(S) stays in the diagram, including when S has type one.",
+        "correspondence": {
+          "conclusion": "Every proper symmetric numerical set has a proper almost symmetric numerical semigroup source whose shifted-gap complement equals the target as a subset of ℕ.",
+          "correspondence": "Each original gap labels a row. Passing to the shifted labels of the retained rows and taking their complement implements the exact Young diagram operation used to define Φ.",
+          "definitions": "Section 1 and §2 give the proper numerical-set carrier, gap invariants and symmetry predicates. Section 4, pp. 6–7, gives original-row deletion and relabeling, with the selected rows specified by Theorem 4.2.",
+          "hypotheses": "Both source and target are proper. The target satisfies complementary-pair symmetry, and the source satisfies additive closure and the equality between twice its genus and the sum of its Frobenius number and type.",
+          "reviewer": "site-review-m-DfRh6ojwcIyv1finQum7LTzNvV64Be7tAEkP4sBSk",
+          "scope": "The question ranges over all proper symmetric numerical sets, with no bound on source or target invariants. Full image characterization and the count for a fixed source Frobenius number are separate questions.",
+          "source_statement": "arXiv:2611.14268v1, §5, printed p. 9, final paragraph beginning “Taken together”, asks whether every symmetric numerical set is the symmetrization of some almost symmetric numerical semigroup."
+        },
+        "dependencies": "The target uses Mathlib finite sets, natural-number arithmetic and sets. The paper’s Theorem 4.2 specifies the map. The independent disproof citation has no role as a target premise.",
+        "domains": "Both carriers encode cofinite subsets of the nonnegative integers containing zero and having at least one gap. The target class permits sets without additive closure.",
+        "evidence": {
+          "audit_sha256": "ff7f0c0d8ace6b518801c64bc5ba2fe4fc1a1d4f2604d3e0b9d06461f7f44a89",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8a56687d39b9ea053539bc1be507fa636c855970be8d6e74ad6a14951255c623"
+        },
+        "nonvacuity": "The proper semigroup with gap set {1} is almost symmetric. The proper numerical set with gap set {2, 3} is symmetric and contains 1.",
+        "preparer": "site-publication-3072b75f46d03cbe13395cba110479076c3209cd",
+        "reviewer": "site-review-m-DfRh6ojwcIyv1finQum7LTzNvV64Be7tAEkP4sBSk",
+        "source_sha256": "ed7f2ec67208bc7ade7d1fde65d0b1ead243fcf863427ac84922077068ac8bc5",
+        "target_digest": "4dc2a13a6c6413a265eb2b498b53ea679291124d0ba29d06ea91a0c3bfe32fc4"
+      },
       "source": {
         "authors": [
           "Manuel Delgado",
@@ -36,7 +60,7 @@
         "revision": "3072b75f46d03cbe13395cba110479076c3209cd",
         "sha256": "ed7f2ec67208bc7ade7d1fde65d0b1ead243fcf863427ac84922077068ac8bc5"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4dc2a13a6c6413a265eb2b498b53ea679291124d0ba29d06ea91a0c3bfe32fc4"
     }
   }
